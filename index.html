@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="La Rosière 26">
+  <title>La Rosière 2026–2027 • Chalet & Repas</title>
+  <style>
+    :root {
+      /* Palette Chalet & Montagne chaleureuse */
+      --bg: #f6f1ea;              /* Neige chaude / Crème */
+      --surface: #fffdf9;         /* Blanc cassé doux */
+      --wood-dark: #2c221e;       /* Bois brûlé / Charpente */
+      --pine: #1e463a;            /* Vert sapin alpin */
+      --pine-light: #e5efe9;      /* Vert givré clair */
+      --terracotta: #c85a32;      /* Brique / Feu de cheminée */
+      --terracotta-light: #fbeae3;/* Chaleur douce */
+      --amber: #d97706;           /* Miel / Fondue */
+      --amber-light: #fef3c7;
+      --text: #29201c;            /* Brun profond très lisible */
+      --text-muted: #786a62;      /* Taupe chaud */
+      --border: #e6ddd2;          /* Bordure lin/bois clair */
+      --radius: 18px;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    /* En-tête Chalet + Navigation intégrée en haut (zéro conflit avec la barre Safari du bas) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(165deg, var(--pine) 0%, #16352c 100%);
+      color: #fffdf9;
+      padding: calc(var(--safe-top) + 12px) 14px 12px 14px;
+      box-shadow: 0 4px 16px rgba(44, 34, 30, 0.16);
+      border-bottom: 3px solid var(--terracotta);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand .subtitle {
+      font-size: 12px;
+      color: #cce0d9;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Bouton Anti-Veille Cuisine */
+    .wakelock-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 22px;
+      padding: 8px 13px;
+      min-height: 44px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fffdf9;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .wakelock-btn.active {
+      background: var(--terracotta);
+      border-color: #ffbfa8;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(200, 90, 50, 0.5);
+    }
+
+    /* Barre de navigation haute (4 onglets larges au pouce) */
+    nav.top-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 4px;
+      border-radius: 14px;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      border-radius: 11px;
+      padding: 8px 4px;
+      min-height: 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #d6e6e0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .nav-item .icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      background: var(--surface);
+      color: var(--pine);
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Conteneur principal avec large marge basse pour la barre d'adresse Safari */
+    main {
+      padding: 16px 14px calc(var(--safe-bottom) + 96px) 14px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cartes style bois & neige */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(44, 34, 30, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-title {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--wood-dark);
+    }
+
+    .day-badge {
+      font-size: 12px;
+      background: var(--terracotta-light);
+      color: var(--terracotta);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .meal-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 0;
+    }
+
+    .meal-slot:not(:last-child) {
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .meal-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .meal-desc {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .recipe-link-btn {
+      align-self: flex-start;
+      margin-top: 4px;
+      background: var(--pine-light);
+      color: var(--pine);
+      border: 1px solid #c5dcd1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Filtres horizontaux */
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chip.active {
+      background: var(--terracotta);
+      color: #ffffff;
+      border-color: var(--terracotta);
+    }
+
+    /* Recettes */
+    .recipe-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stepper button {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pine);
+      cursor: pointer;
+    }
+
+    .stepper span {
+      font-weight: 800;
+      font-size: 16px;
+      min-width: 72px;
+      text-align: center;
+    }
+
+    .meta-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .meta-pill {
+      font-size: 13px;
+      background: var(--bg);
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Checklists */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 4px;
+      min-height: 48px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-box {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 8px;
+      border: 2px solid #b5a89e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: all 0.15s;
+      background: #fff;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--pine);
+      border-color: var(--pine);
+    }
+
+    .check-item.checked .check-box::after {
+      content: "✓";
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-text {
+      flex: 1;
+      font-size: 16px;
+    }
+
+    .owner-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* Progression Courses */
+    .progress-container {
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      height: 10px;
+      background: var(--bg);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--pine);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Ajout rapide article */
+    .add-item-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .add-item-form input, .add-item-form select {
+      font-size: 16px; /* Empêche le zoom auto Safari iOS */
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 12px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .add-item-form input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .add-item-form button {
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--pine);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 0 0 12px 0;
+      color: var(--wood-dark);
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 16px 0 8px 0;
+      color: var(--terracotta);
+    }
+
+    ul.info-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    ul.info-list li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>🏔️ Chalet La Rosière</h1>
+        <span class="subtitle">26 déc. – 2 jan. • 4 adultes & 4 enfants</span>
+      </div>
+      <button id="wakeLockBtn" class="wakelock-btn" onclick="toggleKeepAwake()" aria-label="Garder l'écran allumé">
+        <span id="wakeIcon">🕯️</span>
+        <span id="wakeText">Veille : Auto</span>
+      </button>
+    </div>
+
+    <nav class="top-nav">
+      <button class="nav-item active" onclick="switchTab('planning', this)">
+        <span class="icon">📅</span>
+        <span>Planning</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('recettes', this)">
+        <span class="icon">🫕</span>
+        <span>Recettes</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('courses', this)">
+        <span class="icon">🛒</span>
+        <span>Courses</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('infos', this)">
+        <span class="icon">🎿</span>
+        <span>Infos</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ONGLET 1 : PLANNING -->
+    <section id="tab-planning" class="tab-view active">
+      <h2>📅 Planning des Repas</h2>
+      <div id="planning-container"></div>
+    </section>
+
+    <!-- ONGLET 2 : RECETTES -->
+    <section id="tab-recettes" class="tab-view">
+      <h2>🫕 Fiches Recettes Chalet</h2>
+      <div class="filter-scroll" id="recipe-selector"></div>
+      <div id="recipe-detail" class="card"></div>
+    </section>
+
+    <!-- ONGLET 3 : COURSES -->
+    <section id="tab-courses" class="tab-view">
+      <h2>🛒 Listes de Courses</h2>
+      
+      <div class="progress-container">
+        <div class="progress-header">
+          <span id="progress-label">Progression</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="filter-scroll" id="shopping-filters">
+        <button class="chip active" data-owner="ALL" onclick="setShoppingFilter('ALL')">Tout (8 pers.)</button>
+        <button class="chip" data-owner="Alex Drive" onclick="setShoppingFilter('Alex Drive')">Alex (Drive)</button>
+        <button class="chip" data-owner="Cécile Frais" onclick="setShoppingFilter('Cécile Frais')">Cécile (Frais)</button>
+        <button class="chip" data-owner="Etcheverry" onclick="setShoppingFilter('Etcheverry')">Etcheverry</button>
+        <button class="chip" data-owner="Maison / Sur place" onclick="setShoppingFilter('Maison / Sur place')">Maison / Place</button>
+      </div>
+
+      <form class="add-item-form" onsubmit="addCustomItem(event)">
+        <input type="text" id="new-item-name" placeholder="Ajouter un article..." required>
+        <select id="new-item-owner">
+          <option value="Alex Drive">Alex</option>
+          <option value="Cécile Frais">Cécile</option>
+          <option value="Etcheverry">Etcheverry</option>
+          <option value="Maison / Sur place">Sur place</option>
+        </select>
+        <button type="submit" aria-label="Ajouter">+</button>
+      </form>
+
+      <div class="card" id="shopping-list-container"></div>
+
+      <button class="btn-secondary" onclick="resetShoppingChecks()">Réinitialiser les cases cochées</button>
+    </section>
+
+    <!-- ONGLET 4 : INFOS / MAISON -->
+    <section id="tab-infos" class="tab-view">
+      <h2>🎿 Logistique, Goûters & Chalet</h2>
+
+      <div class="card">
+        <h3>☕ Petits-déjeuners (7 matins)</h3>
+        <ul class="info-list">
+          <li><strong>Céréales :</strong> Chocapic (1 kg) + Nat (1 paquet) + Chocolat en poudre</li>
+          <li><strong>Lait :</strong> 9 à 10 L (Matin Léger Lactel)</li>
+          <li><strong>Tartines :</strong> Pain de mie (3 paquets), beurre doux, confitures Comtes de Provence (fraise + abricot), sucre/cassonade</li>
+          <li><strong>Boissons chaudes :</strong> Café filtre + filtres, café instantané, café déca, tisanes</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🍎 Goûters & Pique-niques pistes</h3>
+        <ul class="info-list">
+          <li><strong>Goûters enfants :</strong> 36 gourdes de compote sans sucre ajouté + barres de céréales</li>
+          <li><strong>Desserts appart :</strong> Petits suisses, yaourts nature, pots de compote, clémentines, bananes</li>
+          <li><strong>Pique-nique Lundi 28 (et retour Samedi 2) :</strong> Sandwichs jambon / œufs durs (x12), pain de mie / baguettes, chips, papier alu, sacs Zip-lock</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🥂 Apéros & Cave</h3>
+        <ul class="info-list">
+          <li><strong>Réveillon (31 déc.) :</strong> Foie gras + pain d'épice, Champagne + Champomy</li>
+          <li><strong>Apéros semaine :</strong> Chips, gressinis, houmous, baby carottes, jus de pomme (2 L)</li>
+          <li><strong>Vins & Bières :</strong> Vin blanc (x4), vin rouge (x3), grandes bières (x6)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🎒 À ramener de la maison (Leclerc)</h3>
+        <ul class="info-list">
+          <li><strong>Électroménager :</strong> Mixeur plongeur (indispensable pour les soupes !)</li>
+          <li><strong>Cuisine & Entretien :</strong> Torchons, sopalin, sacs poubelle, pastilles lave-vaisselle (x7), papier alu, sacs Zip-lock</li>
+          <li><strong>Condiments :</strong> Vinaigre, épices, sel, poivre, fonds de placards</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- DONNÉES DU SÉJOUR ---
+    const PLANNING_DATA = [
+      {
+        day: "Samedi 26 déc.",
+        tag: "Arrivée",
+        lunch: { text: "Sur la route", recipeId: null },
+        dinner: { text: "Ravioles à poêler Saint-Jean (5×310g) + haricots verts & parmesan", recipeId: "ravioles" }
+      },
+      {
+        day: "Dimanche 27 déc.",
+        tag: "Jour 1",
+        lunch: { text: "Restaurant sur les pistes", recipeId: null },
+        dinner: { text: "Mont d'Or chaud au four + pommes de terre (1,5 kg) & brocolis", recipeId: "montdor" }
+      },
+      {
+        day: "Lundi 28 déc.",
+        tag: "Jour 2",
+        lunch: { text: "Pique-nique pistes : Sandwichs jambon & œufs durs + chips + gourdes", recipeId: "picnic" },
+        dinner: { text: "Soupe de butternut (croûtons & emmental) + pâtes (600g)", recipeId: "soupe_butternut" }
+      },
+      {
+        day: "Mardi 29 déc.",
+        tag: "Jour 3",
+        lunch: { text: "Soupe poireaux-carottes-PdT + 2 Quiches à la ratatouille + salade verte", recipeId: "quiche_soupe" },
+        dinner: { text: "Pâtes (1 kg) sauce tomate/pesto, dés de jambon & emmental", recipeId: "pates_soir" }
+      },
+      {
+        day: "Mercredi 30 déc.",
+        tag: "Jour 4",
+        lunch: { text: "Restaurant sur les pistes", recipeId: null },
+        dinner: { text: "Lasagnes végétariennes à la riste d'aubergine + salade verte", recipeId: "lasagnes" }
+      },
+      {
+        day: "Jeudi 31 déc.",
+        tag: "Réveillon ✨",
+        lunch: { text: "Restaurant sur les pistes", recipeId: null },
+        dinner: { text: "Apéro Foie gras & Champagne • Raclette party + PdT (2,5 kg) & cornichons", recipeId: "raclette" }
+      },
+      {
+        day: "Vendredi 1er jan.",
+        tag: "Nouvel An",
+        lunch: { text: "Restaurant sur les pistes", recipeId: null },
+        dinner: { text: "Croziflette savoyarde au Reblochon + salade verte", recipeId: "croziflette" }
+      },
+      {
+        day: "Samedi 2 jan.",
+        tag: "Départ",
+        lunch: { text: "Pique-nique sur la route du retour / Restes", recipeId: null },
+        dinner: { text: "Retour à la maison", recipeId: null }
+      }
+    ];
+
+    const RECIPES_DATA = {
+      ravioles: {
+        title: "Ravioles à poêler & Haricots verts",
+        prep: "5 min",
+        cook: "10 min",
+        baseServings: 6,
+        ingredients: [
+          { name: "Ravioles du Dauphiné Saint-Jean (paquets de 310g)", qty: 5, unit: "paquets" },
+          { name: "Haricots verts en boîte (grosses boîtes)", qty: 2, unit: "boîtes" },
+          { name: "Beurre doux (pour poêler)", qty: 40, unit: "g" },
+          { name: "Parmesan ou emmental râpé", qty: 100, unit: "g" }
+        ],
+        steps: [
+          "Égoutter les haricots verts et les réchauffer doucement à la casserole avec une noisette de beurre.",
+          "Faire fondre le reste du beurre dans une grande poêle antiadhésive.",
+          "Détacher les plaques de ravioles et les faire dorer à feu moyen 4 à 5 minutes en remuant délicatement.",
+          "Servir bien chaud avec les haricots verts et le fromage râpé."
+        ]
+      },
+      montdor: {
+        title: "Mont d'Or au four, PdT & Brocolis",
+        prep: "15 min",
+        cook: "25 min",
+        baseServings: 6,
+        ingredients: [
+          { name: "Grands Mont d'Or (ou 1 grand + 1 petit)", qty: 2, unit: "boîtes" },
+          { name: "Pommes de terre", qty: 1.5, unit: "kg" },
+          { name: "Brocolis (têtes)", qty: 2, unit: "pièces" },
+          { name: "Ail", qty: 2, unit: "gousses" },
+          { name: "Vin blanc sec de Savoie", qty: 10, unit: "cl" }
+        ],
+        steps: [
+          "Préchauffer le four à 200°C. Entourer la boîte en bois du Mont d'Or de papier aluminium.",
+          "Creuser un petit puits au centre du fromage, y glisser l'ail émincé et verser le vin blanc.",
+          "Enfourner 25 minutes jusqu'à ce que le dessus soit bien doré et coulant.",
+          "En parallèle, cuire les pommes de terre à l'eau (20 min) et les fleurettes de brocolis à l'eau bouillante ou vapeur (8 min)."
+        ]
+      },
+      picnic: {
+        title: "Pique-nique bord des pistes",
+        prep: "20 min",
+        cook: "10 min",
+        baseServings: 6,
+        ingredients: [
+          { name: "Œufs durs", qty: 12, unit: "œufs" },
+          { name: "Jambon blanc", qty: 10, unit: "tranches" },
+          { name: "Pain de mie (grand paquet)", qty: 1, unit: "paquet" },
+          { name: "Baguettes fraîches", qty: 2, unit: "baguettes" },
+          { name: "Chips (grands paquets)", qty: 2, unit: "paquets" },
+          { name: "Gourdes de compote", qty: 8, unit: "gourdes" }
+        ],
+        steps: [
+          "Faire cuire les œufs 10 minutes dans l'eau bouillante, les refroidir et les écaler.",
+          "Beurrer légèrement le pain de mie et les baguettes, garnir avec le jambon et les rondelles d'œufs durs.",
+          "Emballer individuellement dans du papier aluminium et glisser dans des sacs Zip-lock avec les chips et compotes."
+        ]
+      },
+      soupe_butternut: {
+        title: "Soupe de Butternut & Pâtes",
+        prep: "15 min",
+        cook: "25 min",
+        baseServings: 6,
+        ingredients: [
+          { name: "Courges Butternut", qty: 2, unit: "pièces" },
+          { name: "Oignons jaunes", qty: 2, unit: "pièces" },
+          { name: "Ail", qty: 2, unit: "gousses" },
+          { name: "Crème liquide légère", qty: 20, unit: "cl" },
+          { name: "Croûtons & Emmental râpé", qty: 150, unit: "g" },
+          { name: "Pâtes (en accompagnement)", qty: 600, unit: "g" }
+        ],
+        steps: [
+          "Éplucher et couper les courges butternut en cubes. Émincer les oignons et l'ail.",
+          "Faire revenir oignons et ail dans un grand faitout avec un filet d'huile d'olive.",
+          "Ajouter le butternut, couvrir d'eau à hauteur, saler, poivrer et laisser mijoter 20 minutes.",
+          "Mixer au mixeur plongeur avec la crème liquide. Cuire les pâtes à part et servir la soupe avec croûtons et emmental."
+        ]
+      },
+      quiche_soupe: {
+        title: "Soupe Légumes & Quiches Ratatouille",
+        prep: "15 min",
+        cook: "30 min",
+        baseServings: 6,
+        ingredients: [
+          { name: "Pâtes brisées", qty: 2, unit: "rouleaux" },
+          { name: "Ratatouille en conserve (grosses boîtes)", qty: 2, unit: "boîtes" },
+          { name: "Œufs (pour l'appareil à quiche)", qty: 4, unit: "œufs" },
+          { name: "Emmental râpé", qty: 150, unit: "g" },
+          { name: "Poireaux (pour la soupe)", qty: 3, unit: "pièces" },
+          { name: "Carottes (pour la soupe)", qty: 500, unit: "g" },
+          { name: "Pommes de terre (pour la soupe)", qty: 1, unit: "kg" },
+          { name: "Salade verte", qty: 1, unit: "pièce" }
+        ],
+        steps: [
+          "Préchauffer le four à 200°C. Foncer 2 moules avec les pâtes brisées et piquer le fond.",
+          "Égoutter la ratatouille, la répartir sur les pâtes, verser les œufs battus (avec un peu de lait/crème) et parsemer d'emmental. Enfourner 30 min.",
+          "Pendant ce temps, éplucher poireaux, carottes et pommes de terre, couvrir d'eau, cuire 25 min et mixer au mixeur plongeur."
+        ]
+      },
+      pates_soir: {
+        title: "Pâtes Sauce Tomate/Pesto & Jambon",
+        prep: "5 min",
+        cook: "12 min",
+        baseServings: 6,
+        ingredients: [
+          { name: "Pâtes (spaghetti, penne ou coquillettes)", qty: 1, unit: "kg" },
+          { name: "Sauce tomate ou pesto (bocaux)", qty: 2, unit: "bocaux" },
+          { name: "Dés de jambon (ou tranches coupées)", qty: 200, unit: "g" },
+          { name: "Emmental râpé", qty: 150, unit: "g" }
+        ],
+        steps: [
+          "Porter un grand volume d'eau salée à ébullition et cuire les pâtes selon le temps indiqué.",
+          "Égoutter les pâtes, mélanger immédiatement avec la sauce tomate ou le pesto.",
+          "Servir avec les dés de jambon et le fromage râpé."
+        ]
+      },
+      lasagnes: {
+        title: "Lasagnes à la Riste d'Aubergine",
+        prep: "15 min",
+        cook: "30 min",
+        baseServings: 6,
+        ingredients: [
+          { name: "Feuilles de lasagnes", qty: 1, unit: "paquet" },
+          { name: "Riste d'aubergine (boîtes)", qty: 3, unit: "boîtes" },
+          { name: "Crème liquide ou béchamel (pour le moelleux)", qty: 25, unit: "cl" },
+          { name: "Emmental râpé", qty: 250, unit: "g" },
+          { name: "Salade verte + vinaigrette", qty: 1, unit: "pièce" }
+        ],
+        steps: [
+          "Préchauffer le four à 190°C. Huiler légèrement un grand plat à gratin.",
+          "Alterner une couche de riste d'aubergine, un filet de crème/béchamel, les feuilles de lasagnes et un peu d'emmental.",
+          "Terminer par une généreuse couche de riste et d'emmental râpé. Enfourner 30 minutes et servir avec la salade verte."
+        ]
+      },
+      raclette: {
+        title: "Raclette du Réveillon",
+        prep: "15 min",
+        cook: "20 min",
+        baseServings: 6,
+        ingredients: [
+          { name: "Fromage à raclette (250g/adulte, 150g/enfant)", qty: 1.6, unit: "kg" },
+          { name: "Charcuterie assortie (adultes)", qty: 600, unit: "g" },
+          { name: "Jambon blanc (enfants)", qty: 10, unit: "tranches" },
+          { name: "Pommes de terre (charlotte/agata)", qty: 2.5, unit: "kg" },
+          { name: "Cornichons", qty: 1, unit: "bocal" }
+        ],
+        steps: [
+          "Laver les pommes de terre et les cuire à l'eau salée ou à la vapeur pendant 20 à 25 minutes.",
+          "Disposer la charcuterie, les tranches de raclette et les cornichons sur des plats de service.",
+          "Brancher l'appareil à raclette 10 minutes avant de passer à table."
+        ]
+      },
+      croziflette: {
+        title: "Croziflette Savoyarde",
+        prep: "15 min",
+        cook: "25 min",
+        baseServings: 6,
+        ingredients: [
+          { name: "Crozets au sarrasin ou nature", qty: 1, unit: "kg" },
+          { name: "Reblochon fermier (2 grands ou 3 petits)", qty: 2, unit: "pièces" },
+          { name: "Lardons fumés", qty: 300, unit: "g" },
+          { name: "Oignons jaunes", qty: 3, unit: "pièces" },
+          { name: "Crème liquide (facultatif)", qty: 15, unit: "cl" },
+          { name: "Salade verte", qty: 1, unit: "pièce" }
+        ],
+        steps: [
+          "Préchauffer le four à 200°C. Cuire les crozets 15 minutes dans un grand volume d'eau bouillante salée, puis égoutter.",
+          "Faire revenir les oignons émincés et les lardons à la poêle sans matière grasse.",
+          "Mélanger crozets, lardons, oignons et crème dans un plat à gratin. Couper les reblochons en deux dans l'épaisseur et les poser croûte vers le haut.",
+          "Enfourner 20 minutes jusqu'à ce que le fromage soit bien gratiné. Servir avec la salade."
+        ]
+      }
+    };
+
+    const INITIAL_SHOPPING = [
+      // ALEX DRIVE
+      { id: "a1", text: "Courges Butternut (x2)", owner: "Alex Drive" },
+      { id: "a2", text: "Croûtons pour soupe", owner: "Alex Drive" },
+      { id: "a3", text: "Cornichons (1 bocal)", owner: "Alex Drive" },
+      { id: "a4", text: "Riste d'aubergine (3 boîtes)", owner: "Alex Drive" },
+      { id: "a5", text: "Ratatouille (2 grosses boîtes)", owner: "Alex Drive" },
+      { id: "a6", text: "Sauce tomate ou pesto (2 bocaux - mardi soir)", owner: "Alex Drive" },
+      { id: "a7", text: "Crème liquide légère (2 briques - soupe & lasagnes)", owner: "Alex Drive" },
+      { id: "a8", text: "Compotes en pots", owner: "Alex Drive" },
+      { id: "a9", text: "Céréales Chocapic (1 kg) + Nat (1 paquet)", owner: "Alex Drive" },
+      { id: "a10", text: "Pain de mie (3 grands paquets)", owner: "Alex Drive" },
+      { id: "a11", text: "Café filtre + filtres + café déca", owner: "Alex Drive" },
+      { id: "a12", text: "Lait Matin Léger Lactel (9 ou 10 litres)", owner: "Alex Drive" },
+      { id: "a13", text: "Grandes bières (x6)", owner: "Alex Drive" },
+      { id: "a14", text: "Petite bouteille huile d'olive + petit pot moutarde", owner: "Alex Drive" },
+      { id: "a15", text: "Tisanes + 2 tablettes de chocolat noir", owner: "Alex Drive" },
+      { id: "a16", text: "Sucre / cassonade (pour yaourts & café)", owner: "Alex Drive" },
+      { id: "a17", text: "Ail (1 tête) + Oignons jaunes (1 filet)", owner: "Alex Drive" },
+      { id: "a18", text: "Crozets (600g à acheter + 400g maison)", owner: "Alex Drive" },
+      { id: "a19", text: "Sacs Zip-lock (goûters + sandwichs)", owner: "Alex Drive" },
+      { id: "a20", text: "PQ, mouchoirs, liquide vaisselle, éponge", owner: "Alex Drive" },
+
+      // CÉCILE FRAIS
+      { id: "c1", text: "Mont d'Or (2 grands ou 1 grand + 1 petit)", owner: "Cécile Frais" },
+      { id: "c2", text: "Reblochon (2 grands ou 3 petits - Croziflette)", owner: "Cécile Frais" },
+      { id: "c3", text: "Ravioles à poêler Saint-Jean (5 paquets de 310g)", owner: "Cécile Frais" },
+      { id: "c4", text: "Pâte brisée (x2)", owner: "Cécile Frais" },
+      { id: "c5", text: "Lardons fumés (300g)", owner: "Cécile Frais" },
+      { id: "c6", text: "Parmesan ou emmental râpé (1 sachet - ravioles)", owner: "Cécile Frais" },
+      { id: "c7", text: "Petits suisses + yaourts nature", owner: "Cécile Frais" },
+      { id: "c8", text: "Clémentines + bananes", owner: "Cécile Frais" },
+      { id: "c9", text: "Beurre doux", owner: "Cécile Frais" },
+      { id: "c10", text: "Papier aluminium", owner: "Cécile Frais" },
+
+      // ETCHEVERRY
+      { id: "e1", text: "Pommes de terre (5 kg au total : soupe, Mont d'Or, raclette)", owner: "Etcheverry" },
+      { id: "e2", text: "Carottes (500g) + Poireaux (x3) pour la soupe", owner: "Etcheverry" },
+      { id: "e3", text: "Salades vertes (x2)", owner: "Etcheverry" },
+      { id: "e4", text: "Lasagnes (1 paquet) + Pâtes (2 kg au total)", owner: "Etcheverry" },
+      { id: "e5", text: "Emmental râpé (2 grands paquets : soupe, lasagnes, pâtes)", owner: "Etcheverry" },
+      { id: "e6", text: "Jambon blanc (20 tranches : 10 sandwichs + 10 raclette)", owner: "Etcheverry" },
+      { id: "e7", text: "Œufs (x12)", owner: "Etcheverry" },
+      { id: "e8", text: "Haricots verts en boîte (2 grosses boîtes) + Brocolis (x2)", owner: "Etcheverry" },
+      { id: "e9", text: "Foie gras + Pain d'épice (apéro réveillon)", owner: "Etcheverry" },
+      { id: "e10", text: "Chips (4 paquets : apéro + pique-niques) + Gressinis", owner: "Etcheverry" },
+      { id: "e11", text: "Dips (Houmous) + Baby carottes", owner: "Etcheverry" },
+      { id: "e12", text: "Compotes en gourde sans sucre ajouté (mini 36)", owner: "Etcheverry" },
+      { id: "e13", text: "Barres de céréales", owner: "Etcheverry" },
+      { id: "e14", text: "Chocolat en poudre + 2 confitures (fraise & abricot)", owner: "Etcheverry" },
+      { id: "e15", text: "Jus de pomme (2 bouteilles)", owner: "Etcheverry" },
+      { id: "e16", text: "Vin blanc (x4) + Vin rouge (x3)", owner: "Etcheverry" },
+
+      // MAISON / SUR PLACE
+      { id: "m1", text: "MAISON : Mixeur plongeur (pour les soupes)", owner: "Maison / Sur place" },
+      { id: "m2", text: "MAISON : Champagne + Champomy", owner: "Maison / Sur place" },
+      { id: "m3", text: "MAISON : Torchons, sopalin, sacs poubelle, pastilles LV (x7)", owner: "Maison / Sur place" },
+      { id: "m4", text: "MAISON : Vinaigre, épices, sel, poivre, café instantané", owner: "Maison / Sur place" },
+      { id: "m5", text: "SUR PLACE : Fromage à raclette (~1,6 kg pour 4 ad. + 4 enf.)", owner: "Maison / Sur place" },
+      { id: "m6", text: "SUR PLACE : Charcuterie raclette (~600g adultes)", owner: "Maison / Sur place" },
+      { id: "m7", text: "SUR PLACE : Baguettes fraîches (x3 ou 4) + 1 salade verte", owner: "Maison / Sur place" }
+    ];
+
+    // --- ÉTAT DE L'APPLICATION ---
+    let state = {
+      activeRecipe: "ravioles",
+      servings: 6,
+      recipeChecks: JSON.parse(localStorage.getItem("rosiere_recipe_checks") || "{}"),
+      shoppingChecks: JSON.parse(localStorage.getItem("rosiere_shopping_checks") || "{}"),
+      customShopping: JSON.parse(localStorage.getItem("rosiere_custom_shopping") || "[]"),
+      shoppingFilter: "ALL"
+    };
+
+    function saveState() {
+      localStorage.setItem("rosiere_recipe_checks", JSON.stringify(state.recipeChecks));
+      localStorage.setItem("rosiere_shopping_checks", JSON.stringify(state.shoppingChecks));
+      localStorage.setItem("rosiere_custom_shopping", JSON.stringify(state.customShopping));
+    }
+
+    // --- NAVIGATION ---
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      if (btnEl) {
+        btnEl.classList.add("active");
+      } else {
+        const idx = ["planning", "recettes", "courses", "infos"].indexOf(tabName);
+        if (idx >= 0) document.querySelectorAll(".nav-item")[idx].classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openRecipeFromPlanning(recipeId) {
+      state.activeRecipe = recipeId;
+      renderRecipes();
+      switchTab("recettes", null);
+    }
+
+    // --- RENDU DU PLANNING ---
+    function renderPlanning() {
+      const container = document.getElementById("planning-container");
+      container.innerHTML = PLANNING_DATA.map(item => `
+        <div class="card">
+          <div class="day-header">
+            <span class="day-title">${item.day}</span>
+            <span class="day-badge">${item.tag}</span>
+          </div>
+          <div class="meal-slot">
+            <span class="meal-label">☀️ Midi</span>
+            <span class="meal-desc">${item.lunch.text}</span>
+            ${item.lunch.recipeId ? `<button class="recipe-link-btn" onclick="openRecipeFromPlanning('${item.lunch.recipeId}')">🫕 Voir la fiche recette</button>` : ""}
+          </div>
+          <div class="meal-slot">
+            <span class="meal-label">🌙 Soir</span>
+            <span class="meal-desc">${item.dinner.text}</span>
+            ${item.dinner.recipeId ? `<button class="recipe-link-btn" onclick="openRecipeFromPlanning('${item.dinner.recipeId}')">🫕 Voir la fiche recette</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // --- RENDU DES RECETTES ---
+    function renderRecipes() {
+      const selector = document.getElementById("recipe-selector");
+      selector.innerHTML = Object.keys(RECIPES_DATA).map(key => `
+        <button class="chip ${state.activeRecipe === key ? "active" : ""}" onclick="selectRecipe('${key}')">
+          ${RECIPES_DATA[key].title.split("&")[0].trim()}
+        </button>
+      `).join("");
+
+      const r = RECIPES_DATA[state.activeRecipe];
+      const ratio = state.servings / r.baseServings;
+
+      const formatQty = (qty) => {
+        const val = qty * ratio;
+        return Number.isInteger(val) ? val : Math.round(val * 10) / 10;
+      };
+
+      const detail = document.getElementById("recipe-detail");
+      detail.innerHTML = `
+        <h3 style="margin-top:0; font-size:19px; color:var(--wood-dark);">${r.title}</h3>
+        <div class="meta-pills">
+          <span class="meta-pill">⏱️ Prép : ${r.prep}</span>
+          <span class="meta-pill">🔥 Cuisson : ${r.cook}</span>
+          <span class="meta-pill">👨‍👩‍👧‍👦 Base : 4 ad. + 4 enf. (= 6 parts)</span>
+        </div>
+
+        <div class="recipe-controls">
+          <span style="font-weight:700; font-size:14px;">Portions :</span>
+          <div class="stepper">
+            <button onclick="changeServings(-1)" aria-label="Diminuer">−</button>
+            <span>${state.servings} parts</span>
+            <button onclick="changeServings(1)" aria-label="Augmenter">+</button>
+          </div>
+        </div>
+
+        <h3>🥕 Ingrédients</h3>
+        <div>
+          ${r.ingredients.map((ing, i) => {
+            const checkKey = `${state.activeRecipe}_ing_${i}`;
+            const isChecked = !!state.recipeChecks[checkKey];
+            return `
+              <div class="check-item ${isChecked ? "checked" : ""}" onclick="toggleRecipeCheck('${checkKey}')">
+                <div class="check-box"></div>
+                <span class="check-text"><strong>${formatQty(ing.qty)} ${ing.unit}</strong> — ${ing.name}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <h3>📝 Étapes de préparation</h3>
+        <div>
+          ${r.steps.map((step, i) => {
+            const checkKey = `${state.activeRecipe}_step_${i}`;
+            const isChecked = !!state.recipeChecks[checkKey];
+            return `
+              <div class="check-item ${isChecked ? "checked" : ""}" onclick="toggleRecipeCheck('${checkKey}')">
+                <div class="check-box"></div>
+                <span class="check-text"><strong>${i + 1}.</strong> ${step}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function selectRecipe(key) {
+      state.activeRecipe = key;
+      renderRecipes();
+    }
+
+    function changeServings(delta) {
+      state.servings = Math.max(2, Math.min(16, state.servings + delta));
+      renderRecipes();
+    }
+
+    function toggleRecipeCheck(key) {
+      state.recipeChecks[key] = !state.recipeChecks[key];
+      saveState();
+      renderRecipes();
+    }
+
+    // --- RENDU DES COURSES ---
+    function setShoppingFilter(owner) {
+      state.shoppingFilter = owner;
+      document.querySelectorAll("#shopping-filters .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.owner === owner);
+      });
+      renderShopping();
+    }
+
+    function renderShopping() {
+      const allItems = [...INITIAL_SHOPPING, ...state.customShopping];
+      const filtered = state.shoppingFilter === "ALL"
+        ? allItems
+        : allItems.filter(item => item.owner === state.shoppingFilter);
+
+      const checkedCount = filtered.filter(item => !!state.shoppingChecks[item.id]).length;
+      const totalCount = filtered.length;
+      const pct = totalCount === 0 ? 0 : Math.round((checkedCount / totalCount) * 100);
+
+      document.getElementById("progress-label").textContent = `${checkedCount} / ${totalCount} articles`;
+      document.getElementById("progress-percent").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      const container = document.getElementById("shopping-list-container");
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); text-align:center;">Aucun article dans cette catégorie.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isChecked = !!state.shoppingChecks[item.id];
+        return `
+          <div class="check-item ${isChecked ? "checked" : ""}" onclick="toggleShoppingCheck('${item.id}')">
+            <div class="check-box"></div>
+            <span class="check-text">${item.text}</span>
+            ${state.shoppingFilter === "ALL" ? `<span class="owner-tag">${item.owner}</span>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleShoppingCheck(id) {
+      state.shoppingChecks[id] = !state.shoppingChecks[id];
+      saveState();
+      renderShopping();
+    }
+
+    function addCustomItem(e) {
+      e.preventDefault();
+      const input = document.getElementById("new-item-name");
+      const owner = document.getElementById("new-item-owner").value;
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.customShopping.unshift({
+        id: "cust_" + Date.now(),
+        text: text,
+        owner: owner
+      });
+      input.value = "";
+      saveState();
+      renderShopping();
+    }
+
+    function resetShoppingChecks() {
+      if (confirm("Décocher tous les articles des listes de courses ?")) {
+        state.shoppingChecks = {};
+        saveState();
+        renderShopping();
+      }
+    }
+
+    // --- MAINTIEN ÉCRAN ALLUMÉ COMPATIBLE SAFARI iOS & GOOGLE SITES ---
+    let isAwakeActive = false;
+    let wakeLockSentinel = null;
+    let fallbackVideo = null;
+
+    // Micro-vidéo MP4 valide (1x1 px, 1 frame) encodée en base64 pour empêcher la veille Safari iOS dans un iframe
+    const SILENT_MP4_BASE64 = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAAIZnJlZQAAAu1tZGF0AAACrgYF//+q3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE0OCByMjc5NSBhYWE5YWE4IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlyaWdodCAyMDAzLTIwMTcgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0xIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzaXM9MHgzOjB4MTEzIG1lPWhleCBzdWJtZT03IHBzeT0xIHBzeV9yZD0xLjAwOjAuMDAgbWl4ZWRfcmVmPTEgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0xIDh4OGRjdD0xIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PS0yIHRocmVhZHM9NiBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTMgYl9weXJhbWlkPTIgYl9hZGFwdD0xIGJfYmlhcz0wIGRpcmVjdD0xIHdlaWdodGI9MSBvcGVuX2dvcD0wIHdlaWdodHA9MiBrZXlpbnQ9MjUwIGtleWludF9taW49MjUgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD00MCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAADZWIEl//+q3EXpvebZSLeWLNgg2SPu73s=";
+
+    function updateWakeUI(active) {
+      const btn = document.getElementById("wakeLockBtn");
+      const icon = document.getElementById("wakeIcon");
+      const text = document.getElementById("wakeText");
+      if (active) {
+        btn.classList.add("active");
+        icon.textContent = "🔥";
+        text.textContent = "Écran allumé";
+      } else {
+        btn.classList.remove("active");
+        icon.textContent = "🕯️";
+        text.textContent = "Veille : Auto";
+      }
+    }
+
+    async function toggleKeepAwake() {
+      if (!isAwakeActive) {
+        let nativeWorked = false;
+        // 1. Tentative API WakeLock native
+        if ("wakeLock" in navigator) {
+          try {
+            wakeLockSentinel = await navigator.wakeLock.request("screen");
+            nativeWorked = true;
+          } catch (e) {
+            nativeWorked = false;
+          }
+        }
+        // 2. Fallback vidéo invisible (indispensable dans les iframes Google Sites sur iPhone)
+        if (!nativeWorked) {
+          try {
+            if (!fallbackVideo) {
+              fallbackVideo = document.createElement("video");
+              fallbackVideo.setAttribute("playsinline", "");
+              fallbackVideo.setAttribute("muted", "");
+              fallbackVideo.setAttribute("loop", "");
+              fallbackVideo.muted = true;
+              fallbackVideo.loop = true;
+              fallbackVideo.style.cssText = "position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;bottom:0;left:0;";
+              fallbackVideo.src = SILENT_MP4_BASE64;
+              document.body.appendChild(fallbackVideo);
+            }
+            await fallbackVideo.play();
+          } catch (err) {
+            console.warn("Impossible d'activer le maintien d'écran :", err);
+          }
+        }
+        isAwakeActive = true;
+        updateWakeUI(true);
+      } else {
+        if (wakeLockSentinel) {
+          try { await wakeLockSentinel.release(); } catch (e) {}
+          wakeLockSentinel = null;
+        }
+        if (fallbackVideo) {
+          fallbackVideo.pause();
+        }
+        isAwakeActive = false;
+        updateWakeUI(false);
+      }
+    }
+
+    document.addEventListener("visibilitychange", async () => {
+      if (isAwakeActive && document.visibilityState === "visible") {
+        if ("wakeLock" in navigator) {
+          try { wakeLockSentinel = await navigator.wakeLock.request("screen"); } catch (e) {}
+        }
+        if (fallbackVideo && fallbackVideo.paused) {
+          try { await fallbackVideo.play(); } catch (e) {}
+        }
+      }
+    });
+
+    // --- INITIALISATION ---
+    renderPlanning();
+    renderRecipes();
+    renderShopping();
+  </script>
+</body>
+</html>
